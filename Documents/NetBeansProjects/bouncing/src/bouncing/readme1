@@ -1,0 +1,28 @@
+1. Security (Sandbox Limitations):
+   - Applets cannot read or write files on the user's computer.
+   - Applets cannot access local system resources or execute local programs.
+
+2. Modern Replacement:
+   - HTML, CSS, and JavaScript have replaced Java Applets.
+   - Example: You can use HTML5 Canvas and JavaScript to animate text bouncing.
+
+     Example:
+     <canvas id="myCanvas" width="400" height="200"></canvas>
+     <script>
+       let c = document.getElementById("myCanvas");
+       let ctx = c.getContext("2d");
+       let x = 0;
+       function draw() {
+         ctx.clearRect(0, 0, 400, 200);
+         ctx.fillText("Your Name Here", x, 100);
+         x = (x + 5) % 400;
+         requestAnimationFrame(draw);
+       }
+       ctx.font = "20px Arial";
+       draw();
+     </script>
+
+3. Legacy:
+   - Understanding applets helps developers learn how early web-based Java worked.
+   - It shows how security and platform independence evolved in web development.
+
