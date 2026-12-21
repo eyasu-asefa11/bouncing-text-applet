@@ -1,17 +1,79 @@
 <!DOCTYPE html>
-<!--
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
--->
-<html>
+<html lang="en">
   <head>
-    <title>Bouncing Text Applet - Eyasu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Customize and preview animated text.">
+    <title>Text Animation Studio</title>
+    <link rel="stylesheet" href="studio.css">
   </head>
   <body>
-    <h2>Chapter 2 Challenge - The Applet Archaeologist</h2>
-    <p>This applet shows Eyasu's name bouncing across the screen.</p>
+    <main class="studio-shell">
+      <header class="page-header">
+        <p class="eyebrow">BOUNCING TEXT APPLET</p>
+        <h1>Text Animation Studio</h1>
+        <p class="intro">Customize your text and watch the animation update live.</p>
+      </header>
 
-    <applet code="BouncingTextApplet.class" width="400" height="200"></applet>
+      <div class="studio-layout">
+        <section class="settings panel" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">Settings</h2>
+
+          <div class="field">
+            <label for="custom-text">Text</label>
+            <input id="custom-text" name="text" type="text" value="Eyasu" maxlength="120" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="animation-style">Animation style</label>
+            <select id="animation-style" name="animation-style">
+              <option value="bounce">Bounce</option>
+              <option value="slide" selected>Slide</option>
+              <option value="fade">Fade</option>
+              <option value="rotate">Rotate</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="animation-speed">Speed <output id="speed-value" for="animation-speed">1.0x</output></label>
+            <input id="animation-speed" name="speed" type="range" min="0.25" max="2.5" step="0.25" value="1">
+            <div class="range-ends" aria-hidden="true"><span>Slow</span><span>Fast</span></div>
+          </div>
+
+          <div class="field">
+            <label for="text-color">Text color</label>
+            <div class="color-control">
+              <input id="text-color" name="color" type="color" value="#ffff00">
+              <output id="color-value" for="text-color">#FFFF00</output>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="font-size">Font size <output id="font-size-value" for="font-size">20px</output></label>
+            <input id="font-size" name="font-size" type="range" min="12" max="64" step="1" value="20">
+            <div class="range-ends" aria-hidden="true"><span>12px</span><span>64px</span></div>
+          </div>
+
+          <div class="actions">
+            <button id="play-pause" class="button button-primary" type="button" aria-pressed="true">Pause</button>
+            <button id="reset-settings" class="button button-secondary" type="button">Reset settings</button>
+          </div>
+        </section>
+
+        <section class="preview panel" aria-labelledby="preview-heading">
+          <div class="preview-heading">
+            <h2 id="preview-heading">Live preview</h2>
+            <span class="live-indicator"><span aria-hidden="true"></span> LIVE</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="text-preview" width="400" height="200" role="img" aria-label="Animated text preview: Eyasu">Animated text preview: Eyasu</canvas>
+          </div>
+          <p id="playback-status" class="playback-status" aria-live="polite">Animation is playing.</p>
+        </section>
+      </div>
+
+      <footer class="page-footer">Your changes appear in the preview instantly.</footer>
+    </main>
+    <script src="studio.js" defer></script>
   </body>
 </html>
